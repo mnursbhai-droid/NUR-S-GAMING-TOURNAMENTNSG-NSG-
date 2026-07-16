@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nour Yes Gaming Tournament</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --bg-dark: #0f172a; --bg-card: #1e293b; --primary: #38bdf8; --accent: #f43f5e; --text-light: #f8fafc; --text-muted: #94a3b8; --green: #10b981; }
+        body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 70px; }
+        
+        header { background-color: var(--bg-card); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #334155; }
+        .logo-section h1 { font-size: 1.2rem; color: var(--primary); font-weight: bold; }
+        .points-badge { background-color: #0284c7; padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        
+        .app-page { display: none; padding: 15px; animation: fadeIn 0.3s ease-in-out; }
+        .app-page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .promo-banner { width: 100%; height: 150px; background: linear-gradient(135deg, #1e3a8a, #3b82f6); border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; padding: 20px; position: relative; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .promo-text h2 { font-size: 1.2rem; margin-bottom: 5px; }
+        .promo-text p { font-size: 0.8rem; color: #cbd5e1; }
+        
+        /* Quick Access Icons */
+        .quick-access { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 25px; }
+        .quick-item { background-color: var(--bg-card); border-radius: 10px; padding: 12px 5px; text-align: center; font-size: 0.75rem; cursor: pointer; transition: 0.2s; border: 1px solid #334155; }
+        .quick-item:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .quick-icon { font-size: 1.5rem; margin-bottom: 5px; display: block; }
+        
+        .section-title { font-size: 1.1rem; margin-bottom: 12px; font-weight: bold; }
+        
+        /* Shop Grid Styles */
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 25px; }
+        .product-card { background-color: var(--bg-card); border-radius: 10px; padding: 15px; text-align: center; border: 1px solid #334155; cursor: pointer; transition: 0.2s; }
+        .product-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .product-icon { font-size: 1.8rem; margin-bottom: 5px; display: block; }
+        .product-title { font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; }
+        .product-price { font-size: 0.8rem; color: var(--primary); font-weight: bold; }
+
+        .store-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .back-btn { font-size: 1.5rem; cursor: pointer; background: none; border: none; color: white; }
+        
+        /* Bottom Navigation */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background-color: var(--bg-card); border-top: 1px solid #334155; display: flex; justify-content: space-around; align-items: center; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 0.75rem; cursor: pointer; }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 1.3rem; margin-bottom: 2px; }
+        
+        /* Form styling for Withdraw */
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: var(--text-muted); }
+        .input-group input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background-color: var(--bg-dark); color: white; }
+        .btn-submit { background-color: var(--primary); color: var(--bg-dark); border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="logo-section"><h1 id="header-title">NSG Tournament</h1></div>
+        <div class="points-badge">🪙 <span id="user-points">17</span> Points</div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="app-page active">
+        <div class="promo-banner">
+            <div class="promo-text">
+                <h2>NSG DIAMOND HUB</h2>
+                <p>Fast Delivery & Instant Top-up Center</p>
+            </div>
+        </div>
+        
+        <!-- Buttons Grid -->
+        <div class="quick-access">
+            <div class="quick-item"><span class="quick-icon">🎮</span>Matchroom</div>
+            <div class="quick-item" onclick="navigateTo('withdraw')"><span class="quick-icon">💸</span>Withdraw</div>
+            <div class="quick-item" onclick="navigateTo('history')"><span class="quick-icon">📝</span>History</div>
+            <div class="quick-item" onclick="navigateTo('load-points')"><span class="quick-icon">⚡</span>Load Points</div>
+        </div>
+
+        <div class="section-title">Free Fire Diamonds (Updated Price)</div>
+        <div class="products-grid">
+            <!-- Diamonds Packages -->
+            <div class="product-card" onclick="alert('Selected 25 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">25 Diamonds</p>
+                <p class="product-price">24 Points</p>
+            </div>
+            <div class="product-card" onclick="alert('Selected 50 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">50 Diamonds</p>
+                <p class="product-price">49 Points</p>
+            </div>
+            <div class="product-card" onclick="alert('Selected 115 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">115 Diamonds</p>
+                <p class="product-price">105 Points</p>
+            </div>
+            <div class="product-card" onclick="alert('Selected 240 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">240 Diamonds</p>
+                <p class="product-price">215 Points</p> <!-- Updated (212 -> 215) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 610 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">610 Diamonds</p>
+                <p class="product-price">535 Points</p> <!-- Updated (529 -> 535) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 1090 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">1090 Diamonds</p>
+                <p class="product-price">955 Points</p> <!-- Updated (949 -> 955) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 1240 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">1240 Diamonds</p>
+                <p class="product-price">1070 Points</p> <!-- Updated (1059 -> 1070) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 1595 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">1595 Diamonds</p>
+                <p class="product-price">1390 Points</p> <!-- Updated (1379 -> 1390) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 2090 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">2090 Diamonds</p>
+                <p class="product-price">1820 Points</p> <!-- Updated (1799 -> 1820) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 2530 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">2530 Diamonds</p>
+                <p class="product-price">2150 Points</p> <!-- Updated (2129 -> 2150) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 5060 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">5060 Diamonds</p>
+                <p class="product-price">4520 Points</p> <!-- Updated (4299 -> 4520) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected 10120 Diamonds')">
+                <span class="product-icon">💎</span>
+                <p class="product-title">10120 Diamonds</p>
+                <p class="product-price">8550 Points</p> <!-- Updated (8529 -> 8550) -->
+            </div>
+
+            <!-- Weekly / Monthly Offers -->
+            <div class="product-card" onclick="alert('Selected Weekly')">
+                <span class="product-icon">⚡</span>
+                <p class="product-title">Weekly</p>
+                <p class="product-price">15 Points</p> <!-- Updated (12 -> 15) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly 2x')">
+                <span class="product-icon">⚡</span>
+                <p class="product-title">Weekly 2x</p>
+                <p class="product-price">30 Points</p> <!-- Updated (23 -> 30) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly 3x')">
+                <span class="product-icon">⚡</span>
+                <p class="product-title">Weekly 3x</p>
+                <p class="product-price">45 Points</p> <!-- Updated (35 -> 45) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly 4x')">
+                <span class="product-icon">⚡</span>
+                <p class="product-title">Weekly 4x</p>
+                <p class="product-price">55 Points</p> <!-- Updated (47 -> 55) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly 5x')">
+                <span class="product-icon">⚡</span>
+                <p class="product-title">Weekly 5x</p>
+                <p class="product-price">1070 Points</p> <!-- Updated (1059 -> 1070) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Monthly')">
+                <span class="product-icon">📅</span>
+                <p class="product-title">Monthly</p>
+                <p class="product-price">1070 Points</p> <!-- Updated (1059 -> 1070) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Monthly 2x')">
+                <span class="product-icon">📅</span>
+                <p class="product-title">Monthly 2x</p>
+                <p class="product-price">2120 Points</p> <!-- Updated (2099 -> 2120) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Monthly 3x')">
+                <span class="product-icon">📅</span>
+                <p class="product-title">Monthly 3x</p>
+                <p class="product-price">3170 Points</p> <!-- Updated (3149 -> 3170) -->
+            </div>
+
+            <!-- Weekly Lite Packages -->
+            <div class="product-card" onclick="alert('Selected Weekly Lite')">
+                <span class="product-icon">✨</span>
+                <p class="product-title">Weekly Lite</p>
+                <p class="product-price">75 Points</p> <!-- Updated (69 -> 75) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly Lite 2x')">
+                <span class="product-icon">✨</span>
+                <p class="product-title">Weekly Lite 2x</p>
+                <p class="product-price">145 Points</p> <!-- Updated (137 -> 145) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly Lite 3x')">
+                <span class="product-icon">✨</span>
+                <p class="product-title">Weekly Lite 3x</p>
+                <p class="product-price">210 Points</p> <!-- Updated (206 -> 210) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly Lite 4x')">
+                <span class="product-icon">✨</span>
+                <p class="product-title">Weekly Lite 4x</p>
+                <p class="product-price">280 Points</p> <!-- Updated (274 -> 280) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected Weekly Lite 5x')">
+                <span class="product-icon">✨</span>
+                <p class="product-title">Weekly Lite 5x</p>
+                <p class="product-price">339 Points</p>
+            </div>
+
+            <!-- Level Up Passes -->
+            <div class="product-card" onclick="alert('Selected LEVEL UP-6')">
+                <span class="product-icon">📈</span>
+                <p class="product-title">LEVEL UP-6</p>
+                <p class="product-price">45 Points</p> <!-- Updated (39 -> 45) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected LEVEL UP-10')">
+                <span class="product-icon">📈</span>
+                <p class="product-title">LEVEL UP-10</p>
+                <p class="product-price">100 Points</p> <!-- Updated (99 -> 100) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected LEVEL UP-15')">
+                <span class="product-icon">📈</span>
+                <p class="product-title">LEVEL UP-15</p>
+                <p class="product-price">100 Points</p> <!-- Updated (99 -> 100) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected LEVEL UP-20')">
+                <span class="product-icon">📈</span>
+                <p class="product-title">LEVEL UP-20</p>
+                <p class="product-price">105 Points</p> <!-- Updated (99 -> 105) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected LEVEL UP-25')">
+                <span class="product-icon">📈</span>
+                <p class="product-title">LEVEL UP-25</p>
+                <p class="product-price">105 Points</p> <!-- Updated (99 -> 105) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected LEVEL UP-30')">
+                <span class="product-icon">📈</span>
+                <p class="product-title">LEVEL UP-30</p>
+                <p class="product-price">155 Points</p> <!-- Updated (149 -> 155) -->
+            </div>
+            <div class="product-card" onclick="alert('Selected LEVEL UP-All')">
+                <span class="product-icon">👑</span>
+                <p class="product-title">LEVEL UP-All</p>
+                <p class="product-price">605 Points</p> <!-- Updated (599 -> 605) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- LOAD POINTS PAGE (QR Code Screen) -->
+    <div id="page-load-points" class="app-page">
+        <div class="store-header">
+            <button class="back-btn" onclick="navigateTo('home')">←</button>
+            <h2>Load Points</h2>
+        </div>
+        <div style="text-align: center; margin-top: 20px; padding: 20px; background-color: var(--bg-card); border-radius: 15px; border: 1px solid #334155;">
+            <h2 style="color: var(--primary); margin-bottom: 10px;">भुगतान के तरीके</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">पॉइंट्स लोड करने के लिए नीचे दिए गए eSewa QR कोड को स्कैन करके भुगतान करें।</p>
+            
+            <!-- Correct Image Name from GitHub -->
+            <img src="eSewa_My_QR_9826776649_1783401078903_2026-07-07_10_56_19~2.jpg" alt="eSewa QR Code" style="width: 100%; max-width: 250px; margin: 20px auto; display: block; border-radius: 12px; border: 3px solid #38bdf8;">
+            
+            <p style="font-size: 0.85rem; color: var(--accent); font-weight: bold; margin-top: 10px;">नोट: पेमेंट करने के बाद स्क्रीनशॉट एडमिन को भेजें।</p>
+        </div>
+    </div>
+
+    <!-- WITHDRAW PAGE -->
+    <div id="page-withdraw" class="app-page">
+        <div class="store-header">
+            <button class="back-btn" onclick="navigateTo('home')">←</button>
+            <h2>Withdraw Points</h2>
+        </div>
+        <div style="padding: 20px; background-color: var(--bg-card); border-radius: 15px; border: 1px solid #334155;">
+            <p style="margin-bottom: 20px; color: var(--text-muted);">अपने पॉइंट्स निकालने के लिए नीचे अपनी जानकारी भरें:</p>
+            <div class="input-group">
+                <label>eSewa ID / Phone Number</label>
+                <input type="text" placeholder="Enter eSewa details...">
+            </div>
+            <div class="input-group">
+                <label>Points to Withdraw</label>
+                <input type="number" placeholder="Enter points...">
+            </div>
+            <button class="btn-submit" onclick="alert('Withdraw request submitted!')">Submit Request</button>
+        </div>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div id="page-history" class="app-page">
+        <div class="store-header">
+            <button class="back-btn" onclick="navigateTo('home')">←</button>
+            <h2>Transaction History</h2>
+        </div>
+        <div style="padding: 20px; background-color: var(--bg-card); border-radius: 15px; border: 1px solid #334155; text-align: center;">
+            <p style="color: var(--text-muted);">कोई पुराना लेनदेन नहीं मिला।</p>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+        <div id="nav-home" class="nav-item active" onclick="navigateTo('home')"><span class="nav-icon">🏠</span><span>Home</span></div>
+        <div id="nav-store" class="nav-item" onclick="alert('Store opening soon!')"><span class="nav-icon">🛍️</span><span>Store</span></div>
+        <div id="nav-game" class="nav-item" onclick="alert('Games section opening soon!')"><span class="nav-icon">🎮</span><span>Game</span></div>
+        <div id="nav-account" class="nav-item" onclick="alert('Account settings coming soon!')"><span class="nav-icon">👤</span><span>Account</span></div>
+    </nav>
+
+    <script>
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.app-page').forEach(page => page.classList.remove('active'));
+            // Remove active style from nav icons
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            // Show requested page
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Highlight Home icon in footer if navigating back to home
+            if (pageId === 'home') {
+                document.getElementById('nav-home').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
